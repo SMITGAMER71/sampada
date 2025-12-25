@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sampada ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#000;
+  color:white;
+  overflow:hidden;
+}
+
+/* LOGIN */
+.login{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ff5fa2,#ff9966);
+}
+
+input,button{
+  padding:14px 26px;
+  font-size:1.1em;
+  border-radius:30px;
+  border:none;
+  margin-top:15px;
+}
+
+button{
+  background:white;
+  color:#ff4081;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* STORY */
+.story{
+  display:none;
+  height:100vh;
+  width:100vw;
+  position:relative;
+}
+
+/* PROGRESS */
+.progress{
+  position:absolute;
+  top:10px;
+  left:10px;
+  right:10px;
+  display:flex;
+  gap:6px;
+  z-index:5;
+}
+.bar{
+  flex:1;
+  height:3px;
+  background:rgba(255,255,255,0.3);
+}
+.bar span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:white;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.slide.active{opacity:1}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* CAPTION */
+.caption{
+  position:absolute;
+  bottom:90px;
+  left:20px;
+  right:20px;
+  background:rgba(0,0,0,.45);
+  padding:14px;
+  border-radius:15px;
+  font-size:1.2em;
+}
+
+/* OPEN LAST */
+.openlast{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#fff,#ffd6e8);
+  color:#ff4081;
+  padding:14px 28px;
+  border-radius:40px;
+  font-weight:bold;
+}
+
+/* LAST PAGE */
+.last{
+  display:none;
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top,#ff5fa2,#ff9966);
+  padding:25px;
+  overflow-y:auto;
+}
+
+.last .box{
+  background:rgba(0,0,0,.4);
+  padding:25px;
+  border-radius:25px;
+  margin-top:20px;
+  font-size:1.4em;
+}
+
+/* PROPOSAL */
+.proposal button{
+  margin:15px 10px;
+  padding:14px 30px;
+  font-size:1.1em;
+  border-radius:30px;
+  border:none;
+}
+.yes{background:#ff4081;color:white}
+.no{background:#333;color:white}
+
+/* FIREWORKS */
+.spark{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:boom 1.2s linear forwards;
+}
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+  <h1>🔐 For Sampada ❤️</h1>
+  <input type="password" id="pass" placeholder="Hint: 15 Dec">
+  <button onclick="unlock()">Unlock 💖</button>
+</div>
+
+<!-- STORY -->
+<div class="story" id="story">
+  <div class="progress">
+    <div class="bar"><span></span></div>
+    <div class="bar"><span></span></div>
+    <div class="bar"><span></span></div>
+  </div>
+
+  <div class="slide active">
+    <img src="photo1.jpg">
+    <div class="caption">The smile I fell for ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="photo2.jpg">
+    <div class="caption">Every moment with you feels magical ✨</div>
+  </div>
+
+  <div class="slide">
+    <img src="photo3.jpg">
+    <div class="caption">My favorite place is with you 💕</div>
+  </div>
+
+  <button class="openlast" onclick="openLast()">OPEN LAST 😳</button>
+</div>
+
+<!-- LAST -->
+<div class="last" id="last">
+  <h1>Sampada ❤️</h1>
+
+  <div class="box">
+    <b>
+      I love youu sooo muchhh 💞💞<br>
+      my love, my life, myyy everyy thing 😘😘💕💕💓
+    </b>
+    <br><br>
+    — Forever yours, <b>Smit</b>
+
+    <div class="proposal">
+      <p>💍 Will you be mine forever?</p>
+      <button class="yes" onclick="yes()">YES ❤️</button>
+      <button class="no" onclick="no()">NO 🙈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+const bars=document.querySelectorAll(".bar span");
+let index=0,timer;
+
+function unlock(){
+  if(pass.value==="15Dec"){
+    login.style.display="none";
+    story.style.display="block";
+    bgm.play();
+    start();
+  }else alert("Wrong password 😢");
+}
+
+function start(){
+  bars[index].style.width="100%";
+  timer=setTimeout(next,3500);
+}
+
+function next(){
+  if(index<slides.length-1){
+    slides[index].classList.remove("active");
+    index++;
+    slides[index].classList.add("active");
+    bars[index].style.width="100%";
+    timer=setTimeout(next,3500);
+  }
+}
+
+function prev(){
+  if(index>0){
+    slides[index].classList.remove("active");
+    bars[index].style.width="0%";
+    index--;
+    slides[index].classList.add("active");
+  }
+}
+
+story.addEventListener("click",e=>{
+  clearTimeout(timer);
+  if(e.clientX<window.innerWidth/2)prev();
+  else next();
+});
+
+function openLast(){
+  story.style.display="none";
+  last.style.display="block";
+}
+
+function yes(){
+  fireworks();
+  alert("😭❤️ You just made me the happiest person alive!");
+}
+
+function no(){
+  alert("🙈 I’ll still love you forever ❤️");
+}
+
+function fireworks(){
+  for(let i=0;i<80;i++){
+    let s=document.createElement("div");
+    s.className="spark";
+    s.style.left="50%";
+    s.style.top="50%";
+    s.style.setProperty("--x",(Math.random()*400-200)+"px");
+    s.style.setProperty("--y",(Math.random()*400-200)+"px");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>
